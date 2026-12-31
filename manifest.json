@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Rick and Morty New Tab",
+  "version": "1.0.0",
+  "description": "An interdimensional Chrome homepage featuring live clock, Google search, customizable shortcuts, portal animations, and dimension jumping.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "assets/favicon.png",
+    "48": "assets/favicon.png",
+    "128": "assets/favicon.png"
+  }
+}

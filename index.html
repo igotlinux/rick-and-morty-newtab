@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="portal-green">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dimension C-137 — Rick &amp; Morty Portal Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <!-- Google Fonts: Orbitron, Inter, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Layered Interdimensional Background -->
+  <div class="space-backdrop" aria-hidden="true">
+    <div id="bg-image-layer" class="bg-image-layer"></div>
+    <div id="bg-nebula-layer" class="bg-nebula-layer"></div>
+    <div class="bg-grid-overlay"></div>
+    <div class="floating-planets">
+      <div class="planet planet-ringed"></div>
+      <div class="planet planet-emerald"></div>
+      <div class="planet planet-distant"></div>
+    </div>
+    <div id="starfield" class="starfield"></div>
+    <div id="warp-flash" class="warp-flash"></div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div class="dashboard-shell">
+    <!-- A. Top Navigation -->
+    <header class="top-nav glass-panel" role="banner">
+      <div class="nav-brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <span class="brand-portal-ring"></span>
+          <span class="brand-portal-core"></span>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">RICK &amp; MORTY</span>
+          <span class="brand-subtitle">
+            PORTAL CONSOLE
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="nav-dimension-pill" class="dimension-pill">C-137</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="nav-clock-block" aria-live="polite" aria-atomic="true">
+        <time id="clock-time" class="clock-time">00:00:00</time>
+        <span id="clock-date" class="clock-date">LOADING STARDATE...</span>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="btn-random-dimension"
+          class="btn btn-portal"
+          title="Jump to a random dimension"
+          aria-label="Jump to a random dimension"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a6 6 0 0 1 0 12 4 4 0 0 1 0-8 2 2 0 0 1 0 4"></path>
+          </svg>
+          <span class="btn-label">Random Dimension</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-open-settings"
+          class="btn btn-icon glass-btn"
+          title="Dashboard settings"
+          aria-label="Open dashboard settings"
+          aria-haspopup="dialog"
+          aria-controls="settings-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-main" role="main">
+      <!-- B. Main Hero Section -->
+      <section class="hero-section" aria-label="Interdimensional Welcome">
+        <div class="hero-copy animate-entrance">
+          <div class="greeting-chip">
+            <span class="chip-pulse" aria-hidden="true"></span>
+            <span id="greeting-text">Good Morning, Interdimensional Traveler</span>
+          </div>
+
+          <h1 class="hero-title">WUBBA LUBBA DUB DUB!</h1>
+
+          <p id="hero-subtitle" class="hero-subtitle">
+            Welcome to Dimension <span id="hero-dimension-code" class="accent-text">C-137</span>.
+          </p>
+
+          <p id="hero-dimension-note" class="hero-dimension-note">
+            Central Finite Curve Anchor &mdash; Portal fluid levels nominal.
+          </p>
+
+          <!-- C. Search Section -->
+          <section class="search-section" aria-label="Web Search">
+            <form id="search-form" class="search-form glass-panel" role="search" autocomplete="off">
+              <div class="search-icon-wrap" aria-hidden="true">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+
+              <label for="search-input" class="sr-only">Search the multiverse</label>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                name="q"
+                placeholder="Search Google across the multiverse..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Search Google across the multiverse"
+              />
+
+              <button
+                type="button"
+                id="search-clear"
+                class="search-clear"
+                title="Clear search"
+                aria-label="Clear search query"
+                hidden
+              >
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+
+              <kbd class="search-kbd" title="Press / to focus search" aria-hidden="true">/</kbd>
+
+              <button type="submit" id="search-submit" class="btn btn-search" aria-label="Submit search">
+                <span id="search-engine-label">Google</span>
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Portal + Character Artwork Stage -->
+        <div class="hero-stage animate-entrance-delayed" aria-label="Animated interdimensional portal with Rick and Morty">
+          <div id="portal-stage" class="portal-stage">
+            <!-- Animated CSS Portal Rings (always visible, acts as rich glow + fallback) -->
+            <div class="portal-aura" aria-hidden="true"></div>
+            <div class="portal-ring portal-ring-outer" aria-hidden="true"></div>
+            <div class="portal-ring portal-ring-mid" aria-hidden="true"></div>
+            <div class="portal-ring portal-ring-inner" aria-hidden="true"></div>
+
+            <!-- Portal Vortex Image -->
+            <img
+              id="img-portal"
+              class="portal-image"
+              src="assets/portal.png"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+
+            <!-- Characters emerging from portal -->
+            <div class="characters-group">
+              <div class="character-slot character-rick">
+                <img
+                  id="img-rick"
+                  class="character-img"
+                  src="assets/rick.png"
+                  alt="Rick Sanchez holding a portal gun"
+                  decoding="async"
+                />
+                <div class="character-fallback" aria-hidden="true" hidden>
+                  <span class="fallback-badge">R-137</span>
+                </div>
+              </div>
+
+              <div class="character-slot character-morty">
+                <img
+                  id="img-morty"
+                  class="character-img"
+                  src="assets/morty.png"
+                  alt="Morty Smith looking amazed"
+                  decoding="async"
+                />
+                <div class="character-fallback" aria-hidden="true" hidden>
+                  <span class="fallback-badge">M-137</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Quick Access Shortcuts -->
+      <section class="shortcuts-section animate-entrance-stagger" aria-labelledby="shortcuts-heading">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 id="shortcuts-heading" class="section-title">Portal Bookmarks</h2>
+            <span class="section-meta" id="shortcuts-count">6 portals linked</span>
+          </div>
+          <button type="button" id="btn-add-shortcut-header" class="btn btn-ghost-sm">
+            <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Add Shortcut</span>
+          </button>
+        </div>
+
+        <div id="shortcuts-grid" class="shortcuts-grid" role="list" aria-label="Quick access shortcuts">
+          <!-- Populated dynamically by js/shortcuts.js -->
+        </div>
+      </section>
+
+      <!-- E. Bottom Interdimensional Console Section -->
+      <section class="console-grid animate-entrance-stagger" aria-label="Interdimensional Widgets">
+        <!-- 1. Random Quote Card -->
+        <article class="widget-card glass-panel" aria-labelledby="quote-widget-title">
+          <header class="widget-header">
+            <span class="widget-kicker" id="quote-widget-title">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              MULTIVERSE TRANSMISSION
+            </span>
+            <div class="widget-actions">
+              <button type="button" id="btn-copy-quote" class="icon-action-btn" title="Copy quote" aria-label="Copy quote to clipboard">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+              <button type="button" id="btn-next-quote" class="icon-action-btn" title="New quote" aria-label="Show another Rick and Morty quote">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <blockquote id="quote-text" class="quote-text">
+            "Nobody exists on purpose. Nobody belongs anywhere. Everybody's gonna die. Come watch TV."
+          </blockquote>
+
+          <footer class="widget-footer">
+            <cite id="quote-author" class="quote-author">&mdash; Morty Smith</cite>
+            <span id="quote-source" class="widget-tag">S01E08</span>
+          </footer>
+        </article>
+
+        <!-- 2. Dimension Number Generator Card -->
+        <article class="widget-card glass-panel" aria-labelledby="dimension-widget-title">
+          <header class="widget-header">
+            <span class="widget-kicker" id="dimension-widget-title">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              DIMENSION COORDINATES
+            </span>
+            <span id="dimension-hazard" class="hazard-badge">HAZARD: LOW</span>
+          </header>
+
+          <div class="dimension-readout">
+            <div id="widget-dimension-code" class="dimension-code">C-137</div>
+            <div id="widget-dimension-name" class="dimension-name">Prime Origin Reality</div>
+            <p id="widget-dimension-desc" class="dimension-desc">
+              Central Finite Curve anchor point. Standard physics and portal gun calibration active.
+            </p>
+          </div>
+
+          <footer class="widget-footer widget-footer-actions">
+            <button type="button" id="btn-generate-dimension" class="btn btn-widget">
+              Generate Dimension
+            </button>
+            <button type="button" id="btn-reset-c137" class="btn btn-ghost-sm" title="Return to Dimension C-137">
+              C-137
+            </button>
+          </footer>
+        </article>
+
+        <!-- 3. Random Episode Recommendation Card -->
+        <article class="widget-card glass-panel" aria-labelledby="episode-widget-title">
+          <header class="widget-header">
+            <span class="widget-kicker" id="episode-widget-title">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              INTERDIMENSIONAL CABLE
+            </span>
+            <span id="episode-code" class="widget-tag">S03E03</span>
+          </header>
+
+          <div class="episode-readout">
+            <h3 id="episode-title" class="episode-title">Pickle Rick</h3>
+            <p id="episode-summary" class="episode-summary">
+              Rick turns himself into a pickle to avoid family therapy, triggering an absurd underground survival mission.
+            </p>
+          </div>
+
+          <footer class="widget-footer widget-footer-actions">
+            <button type="button" id="btn-roll-episode" class="btn btn-widget">
+              Roll Episode
+            </button>
+            <a
+              id="episode-search-link"
+              class="btn btn-ghost-sm"
+              href="https://www.google.com/search?q=Rick+and+Morty+S03E03+Pickle+Rick"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Details
+            </a>
+          </footer>
+        </article>
+
+        <!-- 4. Live Atmospheric Telemetry (Weather) Card -->
+        <article class="widget-card glass-panel" aria-labelledby="weather-widget-title">
+          <header class="widget-header">
+            <span class="widget-kicker" id="weather-widget-title">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              ATMOSPHERIC SCAN
+            </span>
+            <div class="widget-actions">
+              <button type="button" id="btn-weather-refresh" class="icon-action-btn" title="Refresh weather" aria-label="Refresh weather">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+              </button>
+              <button type="button" id="btn-weather-edit" class="icon-action-btn" title="Set weather location" aria-label="Set weather location">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </header>
+
+          <div id="weather-body" class="weather-body">
+            <div id="weather-empty" class="weather-empty">
+              <p class="weather-hint">Scan local planetary weather by entering a city or using GPS coordinates.</p>
+              <form id="weather-city-form" class="weather-city-form">
+                <label for="weather-city-input" class="sr-only">City name</label>
+                <input
+                  type="text"
+                  id="weather-city-input"
+                  class="input-sm"
+                  placeholder="Enter city (e.g. Seattle)"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-widget btn-sm">Scan</button>
+              </form>
+              <button type="button" id="btn-weather-geo" class="btn-link-sm">
+                Use current location
+              </button>
+            </div>
+
+            <div id="weather-data" class="weather-data" hidden>
+              <div class="weather-main-row">
+                <span id="weather-temp" class="weather-temp">--&deg;C</span>
+                <div class="weather-meta-col">
+                  <span id="weather-condition" class="weather-condition">--</span>
+                  <span id="weather-location" class="weather-location">--</span>
+                </div>
+              </div>
+              <div class="weather-stats">
+                <span id="weather-wind">Wind: -- km/h</span>
+                <span id="weather-humidity">Humidity: --%</span>
+              </div>
+            </div>
+
+            <p id="weather-status" class="weather-status" aria-live="polite"></p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Shortcut Modal -->
+  <div id="shortcut-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="shortcut-modal"
+      class="modal-dialog glass-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shortcut-modal-title"
+    >
+      <header class="modal-header">
+        <h2 id="shortcut-modal-title" class="modal-title">Add Portal Shortcut</h2>
+        <button type="button" id="btn-close-shortcut-modal" class="icon-action-btn" aria-label="Close modal">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <form id="shortcut-form" class="modal-form">
+        <input type="hidden" id="shortcut-id" value="" />
+
+        <div class="form-field">
+          <label for="shortcut-name">Shortcut Name</label>
+          <input
+            type="text"
+            id="shortcut-name"
+            class="input-control"
+            placeholder="e.g. College MIS"
+            maxlength="32"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="shortcut-url">Destination URL</label>
+          <input
+            type="text"
+            id="shortcut-url"
+            class="input-control"
+            placeholder="https://example.com"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="shortcut-icon">Custom Icon / Emoji (optional)</label>
+          <input
+            type="text"
+            id="shortcut-icon"
+            class="input-control"
+            placeholder="Leave blank for automatic site icon"
+            maxlength="4"
+          />
+        </div>
+
+        <p id="shortcut-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-shortcut-modal" class="btn btn-danger" hidden>
+            Delete
+          </button>
+          <div class="modal-footer-right">
+            <button type="button" id="btn-cancel-shortcut-modal" class="btn btn-ghost">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-portal">
+              Save Shortcut
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Slide-Over Drawer -->
+  <div id="settings-backdrop" class="drawer-backdrop" hidden>
+    <aside
+      id="settings-drawer"
+      class="settings-drawer glass-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-title"
+    >
+      <header class="drawer-header">
+        <div>
+          <h2 id="settings-title" class="drawer-title">Portal Calibration</h2>
+          <p class="drawer-subtitle">Saved locally across Chrome restarts</p>
+        </div>
+        <button type="button" id="btn-close-settings" class="icon-action-btn" aria-label="Close settings">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+
+      <div class="drawer-body">
+        <!-- Profile & Greeting -->
+        <section class="settings-group">
+          <h3 class="settings-group-title">Traveler Profile</h3>
+          <div class="form-field">
+            <label for="setting-username">Display Name</label>
+            <input
+              type="text"
+              id="setting-username"
+              class="input-control"
+              placeholder="Interdimensional Traveler"
+              maxlength="32"
+            />
+          </div>
+        </section>
+
+        <!-- Theme Customization -->
+        <section class="settings-group">
+          <h3 class="settings-group-title">Portal Fluid Theme</h3>
+          <div class="theme-swatches" role="radiogroup" aria-label="Select portal theme">
+            <button type="button" class="theme-swatch" data-theme-option="portal-green" aria-pressed="true">
+              <span class="swatch-dot swatch-portal-green"></span>
+              <span>C-137 Green</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-option="citadel-cyan" aria-pressed="false">
+              <span class="swatch-dot swatch-citadel-cyan"></span>
+              <span>Citadel Cyan</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-option="evil-gold" aria-pressed="false">
+              <span class="swatch-dot swatch-evil-gold"></span>
+              <span>Gold Portal</span>
+            </button>
+            <button type="button" class="theme-swatch" data-theme-option="cronenberg-pink" aria-pressed="false">
+              <span class="swatch-dot swatch-cronenberg-pink"></span>
+              <span>Nebula Rose</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Clock & Search -->
+        <section class="settings-group">
+          <h3 class="settings-group-title">Clock &amp; Search</h3>
+
+          <label class="toggle-row">
+            <span>24-Hour Clock</span>
+            <input type="checkbox" id="setting-24h" class="toggle-input" />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Show Seconds</span>
+            <input type="checkbox" id="setting-seconds" class="toggle-input" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+
+          <div class="form-field">
+            <label for="setting-search-engine">Default Search Engine</label>
+            <select id="setting-search-engine" class="input-control">
+              <option value="google">Google (Default)</option>
+              <option value="duckduckgo">DuckDuckGo</option>
+              <option value="bing">Bing</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Dimension & Motion -->
+        <section class="settings-group">
+          <h3 class="settings-group-title">Multiverse &amp; Motion</h3>
+
+          <label class="toggle-row">
+            <span>Randomize Dimension on New Tab</span>
+            <input type="checkbox" id="setting-random-dim" class="toggle-input" checked />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+
+          <label class="toggle-row">
+            <span>Reduced Motion (Accessibility)</span>
+            <input type="checkbox" id="setting-reduced-motion" class="toggle-input" />
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <!-- Background Customization -->
+        <section class="settings-group">
+          <h3 class="settings-group-title">Galaxy Background</h3>
+
+          <div class="form-field">
+            <label for="setting-bg-preset">Background Style</label>
+            <select id="setting-bg-preset" class="input-control">
+              <option value="galaxy">Default Interdimensional Space</option>
+              <option value="deep-void">Deep Void Emerald</option>
+              <option value="nebula-pulse">Nebula Overdrive</option>
+              <option value="custom">Custom Image (URL or Upload)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="setting-bg-url">Custom Background Image URL</label>
+            <div class="inline-field">
+              <input
+                type="url"
+                id="setting-bg-url"
+                class="input-control"
+                placeholder="https://example.com/galaxy.jpg"
+              />
+              <button type="button" id="btn-apply-bg-url" class="btn btn-widget btn-sm">Apply</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="setting-bg-file">Or Upload Local Image</label>
+            <div class="file-upload-row">
+              <input type="file" id="setting-bg-file" accept="image/*" class="file-input" />
+              <button type="button" id="btn-clear-bg" class="btn btn-ghost-sm">Reset Default</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Danger / Reset Zone -->
+        <section class="settings-group settings-danger">
+          <h3 class="settings-group-title">Factory Calibration</h3>
+          <div class="danger-actions">
+            <button type="button" id="btn-reset-shortcuts" class="btn btn-ghost-sm">
+              Restore Default Shortcuts
+            </button>
+            <button type="button" id="btn-reset-all" class="btn btn-danger-outline btn-sm">
+              Reset All Settings
+            </button>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Scripts (deferred, Manifest V3 compliant, zero inline JS) -->
+  <script defer src="js/quotes.js"></script>
+  <script defer src="js/clock.js"></script>
+  <script defer src="js/search.js"></script>
+  <script defer src="js/shortcuts.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

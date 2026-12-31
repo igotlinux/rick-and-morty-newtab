@@ -1,0 +1,259 @@
+/* ==========================================================================
+   Rick & Morty Interdimensional Dashboard — Animations & Reduced Motion
+   ========================================================================== */
+
+@keyframes portalSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portalSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes portalPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@keyframes galaxyDrift {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes characterFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate3d(0, -14px, 0) scale(1.2);
+  }
+}
+
+@keyframes statusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes pageEntrance {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes warpFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes portalSurge {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Applied Animations (GPU-composited transform/opacity only) */
+.bg-image-layer {
+  animation: galaxyDrift 44s ease-in-out infinite;
+  will-change: transform;
+}
+
+.planet-ringed {
+  animation: planetFloat 11s ease-in-out infinite;
+}
+
+.planet-emerald {
+  animation: planetFloat 14s ease-in-out 2s infinite;
+}
+
+.planet-distant {
+  animation: planetFloat 9s ease-in-out 1s infinite;
+}
+
+.brand-portal-ring {
+  animation: portalSpinCW 14s linear infinite;
+}
+
+.status-dot,
+.chip-pulse,
+.kicker-dot {
+  animation: statusPulse 2.6s ease-in-out infinite;
+}
+
+.portal-aura {
+  animation: portalPulse 5.2s ease-in-out infinite;
+}
+
+.portal-ring-outer {
+  animation: portalSpinCW 26s linear infinite;
+}
+
+.portal-ring-mid {
+  animation: portalSpinCCW 16s linear infinite;
+}
+
+.portal-ring-inner {
+  animation: portalSpinCW 10s linear infinite;
+}
+
+.portal-image {
+  animation: portalSpinCW 30s linear infinite;
+  will-change: transform;
+}
+
+.character-rick {
+  animation: characterFloat 5.6s ease-in-out infinite;
+}
+
+.character-morty {
+  animation: characterFloat 5.6s ease-in-out 0.9s infinite;
+}
+
+.star-particle {
+  animation-name: starTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Entrance Transitions */
+.animate-entrance {
+  animation: pageEntrance 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-entrance-delayed {
+  animation: pageEntrance 620ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.animate-entrance-stagger {
+  animation: pageEntrance 620ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.settings-drawer {
+  animation: drawerSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-dialog {
+  animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dimension Jump Warp Feedback */
+.warp-flash.is-warping {
+  animation: warpFlash 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.portal-stage.is-warping {
+  animation: portalSurge 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility Support
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
